@@ -1,0 +1,210 @@
+/* admin AGZ - konsep kedai malam: papan nama, nota, papan tulis */
+@import url("https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Karla:wght@400;700&display=swap");
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Karla, Arial, sans-serif;
+    background: #15100e;
+    color: #f1e7d6;
+}
+
+h1, h2 { font-family: "Patrick Hand", cursive; font-weight: 400; }
+
+/* papan nama + menu di atas */
+.sidebar {
+    text-align: center;
+    background: repeating-linear-gradient(90deg, #4a2f1d 0 118px, #3d2617 118px 120px);
+    padding-top: 14px;
+    border-bottom: 6px solid #2a190f;
+}
+
+.sidebar h2 {
+    display: inline-block;
+    margin: 0 0 14px;
+    padding: 4px 34px;
+    font-size: 38px;
+    color: #ffc857;
+    border: 3px solid #ffc857;
+    border-radius: 50px;
+    box-shadow: 0 0 16px #ffb02e88;
+    background: #1d130c;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 4px;
+    padding: 0 10px;
+}
+
+.sidebar nav a {
+    padding: 9px 18px;
+    background: #e9dcc0;
+    color: #2a1c12;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 10px 10px 0 0;
+}
+
+.sidebar nav a:hover { background: #ffc857; padding-bottom: 15px; }
+.sidebar nav .logout { background: #b4432f; color: #fff; }
+
+.main { max-width: 1050px; margin: 0 auto; padding: 24px 16px 60px; }
+
+.top { text-align: center; margin-bottom: 30px; }
+.top h1 { margin: 0; font-size: 34px; color: #ffc857; }
+.top p { margin: 4px 0 14px; color: #bcae98; }
+
+/* angka dashboard jadi nota gantung */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 26px;
+    padding-top: 16px;
+    border-top: 2px solid #8a7358;
+}
+
+.card {
+    position: relative;
+    width: 210px;
+    padding: 24px 16px 20px;
+    text-align: center;
+    background: #f6eeda;
+    color: #2a1c12;
+    border-bottom: 5px dashed #15100e;
+    transform: rotate(-2deg);
+}
+
+.card:nth-child(even) { transform: rotate(2deg); }
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: -24px;
+    left: calc(50% - 7px);
+    width: 14px;
+    height: 34px;
+    border-radius: 3px;
+    background: #c98a3c;
+}
+
+.card h3 {
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    font-size: 15px;
+    border-bottom: 1px dashed #8a7358;
+}
+
+.card strong { font: 34px "Patrick Hand", cursive; }
+
+/* panel jadi papan tulis berbingkai kayu */
+.panel {
+    margin-top: 40px;
+    padding: 18px 22px 24px;
+    overflow-x: auto;
+    background: #1f2b26;
+    border: 10px solid #6b452a;
+    border-radius: 6px;
+}
+
+.panel h2 {
+    margin: 0 0 18px;
+    text-align: center;
+    font-size: 30px;
+    border-bottom: 2px dashed #ffffff44;
+}
+
+/* tiap baris tabel jadi lembar pesanan */
+table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}
+
+th {
+    padding: 0 12px;
+    text-align: left;
+    font: 19px "Patrick Hand", cursive;
+    color: #ffc857;
+}
+
+td { padding: 12px; background: #f6eeda; color: #2a1c12; }
+td:first-child { border-left: 8px solid #c0502f; font-weight: 700; }
+tr:hover td { background: #fff8e6; }
+
+/* form */
+label { font: 19px "Patrick Hand", cursive; }
+
+input, select, textarea {
+    width: 100%;
+    margin: 4px 0 16px;
+    padding: 9px 4px;
+    font: inherit;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px dashed #d8cbb2;
+    color-scheme: dark;
+}
+
+select option { background: #1f2b26; }
+input:focus, select:focus, textarea:focus { outline: 0; border-bottom: 2px solid #ffc857; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+
+/* tombol */
+button, .btn {
+    display: inline-block;
+    margin: 2px 0;
+    padding: 9px 18px;
+    font: 700 14px Karla, Arial, sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+    background: #ffc857;
+    color: #2a1c12;
+    border: 0;
+    border-radius: 30px;
+    box-shadow: 0 4px 0 #9b6a1c;
+}
+
+button:active, .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #9b6a1c; }
+.btn-light { background: #2f5d50; color: #fff; box-shadow: 0 4px 0 #1b3a31; }
+.btn-danger { background: #b4432f; color: #fff; box-shadow: 0 4px 0 #7a2a1c; }
+
+.alert { margin-bottom: 14px; padding: 10px; background: #b4432f; color: #fff; }
+
+/* login: papan menu */
+.login-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    padding: 30px;
+    text-align: center;
+    background: #1f2b26;
+    border: 12px solid #6b452a;
+    border-radius: 180px 180px 8px 8px;
+}
+
+.login-card h1 { margin: 40px 0 0; font-size: 40px; color: #ffc857; }
+.login-card label, .login-card small { display: block; text-align: left; }
+.login-card button { width: 100%; }
+.login-card small { margin-top: 16px; color: #bcae98; }
+
+@media (max-width: 650px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .card { width: 42%; }
+    .sidebar nav a { padding: 8px 10px; font-size: 13px; }
+}
